@@ -4,19 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MERN Application</title>
-    <link rel="stylesheet" href="src.css">
+
+    <link rel="stylesheet" href="/src.css">
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="/app.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>MERN Application</h1>
-        <h2>Welcome to My Website</h2>
-
-        <input type="text" id="username" placeholder="Enter your name">
-        <button onclick="addUser()">Add User</button>
-
-        <p id="message"></p>
-    </div>
-
-    <script src="app.js"></script>
+    <div id="root"></div>
 </body>
 </html>

@@ -3,34 +3,12 @@ import './App.css';
 
 function App() {
     const [name, setName] = useState('');
-    const [message, setMessage] = useState('');
-
-    const addUser = async () => {
-        if (!name.trim()) {
-            setMessage("Please enter your name");
-            return;
-        }
-
-        try {
-            const response = await fetch('http://localhost:5000/add', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ name })
-            });
-
-            const result = await response.text();
-            setMessage(result);
-            setName('');
-        } catch (error) {
-            setMessage("Server connection failed");
-        }
-    };
 
     return (
         <div className="container">
             <h1>MERN Application</h1>
+
+            <h2>Welcome to My Website</h2>
 
             <input
                 type="text"
@@ -39,9 +17,16 @@ function App() {
                 onChange={(e) => setName(e.target.value)}
             />
 
-            <button onClick={addUser}>Add User</button>
-
-            <p>{message}</p>
+            <button onClick={async () => {
+                const response = await fetch('http://localhost:5000/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name })
+                });
+                alert(await response.text());
+            }}>
+                Add User
+            </button>
         </div>
     );
 }

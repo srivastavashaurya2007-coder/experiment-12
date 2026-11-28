@@ -1,31 +1,24 @@
 const express = require('express');
 const mongoose = require('mongoose');
-const path = require('path');
+const cors = require('cors');
 
 const app = express();
 
 app.use(express.json());
 
-app.get('/', (req, res) => {
-    res.sendFile(
-        path.join(__dirname, 'frontend', 'public', 'index.html')
-    );
-});
-
-app.get('/app.js', (req, res) => {
-    res.sendFile(path.join(__dirname, 'app.js'));
-});
-
-app.get('/src.css', (req, res) => {
-    res.sendFile(path.join(__dirname, 'src.css'));
-});
-
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log('MongoDB Connected'))
-    .catch(err => console.log('MongoDB Error:', err));
+app.use(cors({
+    origin: 'https://srivastavashaurya2007-coder.github.io'
+}));
 
 const User = mongoose.model('User', {
-    name: String
+    name: {
+        type: String,
+        required: true
+    }
+});
+
+app.get('/', (req, res) => {
+    res.send('MERN Backend is running!');
 });
 
 app.post('/add', async (req, res) => {
@@ -44,6 +37,14 @@ app.post('/add', async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log('Server running on port ' + PORT);
-});
+mongoose.connect(process.env.MONGO_URI)
+    .then(() => {
+        console.log('MongoDB Connected');
+
+        app.listen(PORT, () => {
+            console.log('Server running on port ' + PORT);
+        });
+    })
+    .catch(error => {
+        console.log('MongoDB Error:', error);
+    });

@@ -1,6 +1,9 @@
 const e = React.createElement;
 const useState = React.useState;
 
+// Replace this with your deployed backend URL
+const API_URL = "https://YOUR-BACKEND-URL";
+
 function App() {
     const [name, setName] = useState('');
     const [message, setMessage] = useState('');
@@ -12,7 +15,7 @@ function App() {
         }
 
         try {
-            const response = await fetch('/add', {
+            const response = await fetch(API_URL + '/add', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -21,10 +24,16 @@ function App() {
             });
 
             const result = await response.text();
+
+            if (!response.ok) {
+                throw new Error(result);
+            }
+
             setMessage(result);
             setName('');
+
         } catch (error) {
-            setMessage('Server connection failed');
+            setMessage('Unable to connect to the backend');
         }
     }
 

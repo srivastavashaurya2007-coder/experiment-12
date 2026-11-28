@@ -6,18 +6,26 @@ const app = express();
 
 app.use(express.json());
 
-app.use(express.static(__dirname));
+app.get('/', (req, res) => {
+    res.sendFile(
+        path.join(__dirname, 'frontend', 'public', 'index.html')
+    );
+});
+
+app.get('/app.js', (req, res) => {
+    res.sendFile(path.join(__dirname, 'app.js'));
+});
+
+app.get('/src.css', (req, res) => {
+    res.sendFile(path.join(__dirname, 'src.css'));
+});
 
 mongoose.connect(process.env.MONGO_URI)
     .then(() => console.log('MongoDB Connected'))
-    .catch(err => console.log(err));
+    .catch(err => console.log('MongoDB Error:', err));
 
 const User = mongoose.model('User', {
     name: String
-});
-
-app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.post('/add', async (req, res) => {

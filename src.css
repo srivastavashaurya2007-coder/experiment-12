@@ -1,6 +1,7 @@
 body {
+ body {
     background-color: lightblue;
-    font-family: Arial;
+    font-family: Arial, sans-serif;
     text-align: center;
 }
 
@@ -12,9 +13,15 @@ h1 {
     color: blue;
 }
 
+h2 {
+    color: darkblue;
+}
+
 input {
     padding: 10px;
     margin: 10px;
+    border: 1px solid gray;
+    border-radius: 5px;
 }
 
 button {
@@ -22,6 +29,7 @@ button {
     background-color: blue;
     color: white;
     border: none;
+    border-radius: 5px;
     cursor: pointer;
 }
 
